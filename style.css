@@ -1,0 +1,274 @@
+:root {
+    --bg-color: #0a0a0a;
+    --text-color: #e0e0e0;
+    --accent-color: #d4af37;
+    --secondary-bg: #1a1a1a;
+    --unreleased-border: #555;
+    --font-main: 'Helvetica Neue', Arial, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+a {
+    color: var(--accent-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+header {
+    background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), url('https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Kanye_West_at_the_2009_Tribeca_Film_Festival.jpg/1200px-Kanye_West_at_the_2009_Tribeca_Film_Festival.jpg');
+    background-size: cover;
+    background-position: center top;
+    height: 60vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+header h1 {
+    font-size: 4rem;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 1.2rem;
+    color: var(--accent-color);
+    font-style: italic;
+    max-width: 600px;
+}
+
+nav {
+    background-color: var(--secondary-bg);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 2px solid var(--accent-color);
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    flex-wrap: wrap;
+}
+
+nav ul li {
+    margin: 0 15px;
+}
+
+nav ul li a {
+    color: #fff;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+section {
+    padding: 60px 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+h2 {
+    font-size: 2.5rem;
+    color: var(--accent-color);
+    margin-bottom: 30px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 10px;
+    text-transform: uppercase;
+}
+
+h2.extra-top-space {
+    margin-top: 60px;
+}
+
+h3 {
+    font-size: 1.5rem;
+    color: #fff;
+    margin-top: 25px;
+    margin-bottom: 15px;
+}
+
+p {
+    margin-bottom: 15px;
+    font-size: 1.05rem;
+}
+
+.album {
+    background-color: var(--secondary-bg);
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 8px;
+    border-left: 4px solid var(--accent-color);
+}
+
+.album.unreleased {
+    border-left: 4px dashed var(--unreleased-border);
+    background-color: #151515;
+}
+
+.album.unreleased h3 {
+    color: #aaa;
+}
+
+.album.unreleased h3 span {
+    font-size: 0.9rem;
+    background-color: #333;
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-left: 10px;
+    vertical-align: middle;
+}
+
+.album h3 {
+    margin-top: 0;
+}
+
+.song-list {
+    list-style: none;
+    counter-reset: song-counter;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.song-list li {
+    counter-increment: song-counter;
+}
+
+.song-list li a {
+    font-size: 0.9rem;
+    color: #bbb;
+    display: flex;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px solid #2a2a2a;
+}
+
+.song-list li a::before {
+    content: counter(song-counter) ". ▶";
+    margin-right: 10px;
+    font-size: 0.8rem;
+    color: var(--accent-color);
+    min-width: 40px;
+    font-weight: bold;
+}
+
+.album.unreleased .song-list li a::before {
+    color: #777;
+}
+
+.song-list li a:hover {
+    color: var(--accent-color);
+    border-bottom-color: var(--accent-color);
+}
+
+.streaming-links {
+    margin-top: 20px;
+    font-size: 0.95rem;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.streaming-links.centered {
+    justify-content: center;
+}
+
+.btn-stream {
+    background-color: #333;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+    border: 1px solid #555;
+}
+
+.btn-stream:hover {
+    background-color: var(--accent-color);
+    color: #000;
+    text-decoration: none;
+}
+
+.highlight-box {
+    background-color: #111;
+    border: 1px solid var(--accent-color);
+    padding: 25px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.highlight-box.centered {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.highlight-box ul {
+    list-style-type: none;
+}
+
+.highlight-box ul li {
+    margin-bottom: 12px;
+    padding-left: 25px;
+    position: relative;
+}
+
+.highlight-box ul li::before {
+    content: "🏆";
+    position: absolute;
+    left: 0;
+}
+
+footer {
+    background-color: var(--secondary-bg);
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 50px;
+    border-top: 1px solid #333;
+    font-size: 0.9rem;
+    color: #777;
+}
+
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2.5rem;
+    }
+
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    nav ul li {
+        margin: 10px 0;
+    }
+
+    .song-list {
+        grid-template-columns: 1fr;
+    }
+}
